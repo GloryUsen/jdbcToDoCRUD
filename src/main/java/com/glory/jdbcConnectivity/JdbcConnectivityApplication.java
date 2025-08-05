@@ -48,8 +48,13 @@ public class JdbcConnectivityApplication {
 
 		// Do not do this in a production DataBase with many records in it.
 		String selectAllQuery = "select * from TASK ";
-		//PreparedStatement result = statementObject.execute(selectAllQuery);
-		var result = statementObject.execute(selectAllQuery);
+		var resultSet = statementObject.executeQuery(selectAllQuery);
+		//boolean resultSet = statementObject.execute(selectAllQuery);
+
+		while (resultSet.next()){
+			System.out.println("To Do Item: " + resultSet.getString("name"));
+
+		}
 	}
 
 }
